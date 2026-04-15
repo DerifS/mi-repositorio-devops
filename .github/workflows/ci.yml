@@ -1,0 +1,32 @@
+name: Pipeline CI/CD Simulado
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r app/requirements.txt
+
+      - name: Simular fase de Construcción (CodeBuild)
+        run: |
+          echo "Construyendo imagen Docker de prueba..."
+          docker build -t mi-app-flask .
+
+      - name: Simular fase de Despliegue (CodeDeploy)
+        run: |
+          echo "Simulando despliegue en servidor..."
+          echo "¡Pipeline ejecutado correctamente!"
