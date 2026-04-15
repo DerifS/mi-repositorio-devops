@@ -23,6 +23,9 @@ jobs:
 
       - name: Simular fase de Construcción (CodeBuild)
         run: |
+          echo "Aplicando parche para el bug de rutas del Dockerfile..."
+          cp app/requirements.txt .
+          cp app/app.py .
           echo "Construyendo imagen Docker de prueba..."
           docker build -t mi-app-flask .
 
